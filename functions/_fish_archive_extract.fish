@@ -11,8 +11,8 @@ function _fish_archive_extract
 
     # Validate all files exist
     for file in $argv
-        if not test -f $archive
-            echo "File not found: $archive"
+        if not test -f $file
+            echo "File not found: $file"
             set failure true
         end
     end
@@ -81,7 +81,7 @@ function _fish_archive_extract
                 lrunzip "$file"
 
             case '*.lz4'
-                unlz4 "$file" (string replace --regex '.lz4$' '' "$file")
+                unlz4 "$file" (string replace --regex '\.lz4$' '' -- "$file")
 
             case '*.lzma'
                 unlzma --keep "$file"
@@ -113,4 +113,3 @@ function _fish_archive_extract
         return 1
     end
 end
-

@@ -1,43 +1,43 @@
-<div align="center">
-  <img alt="fish-archive" src="./assets/logo.png" height="200" />
-</div>
+![fish-archive logo](./assets/logo.png)
 
 # fish-archive
 
-A fork of [shoriminimoe/fish-extract](https://github.com/shoriminimoe/fish-extract) with added support for compressing files.
-
-### Installation
+## Installation
 
 Install with [fisher](https://github.com/jorgebucaran/fisher):
 
-```shell
+```fish
 fisher install givensuman/fish-archive
 ```
 
-### Usage
+## Usage
 
-#### `extract`
+### `extract`
 
-Extract archive file(s)
+Extract one or more archives.
 
-```shell
-extract foo.tar.gz         # runs `tar -xvzf foo.tar.gz`
-extract foo.tar.gz bar.zip # runs `tar -xvzf foo.tar.gz && unzip bar.zip`
+```fish
+extract foo.tar.gz         # runs `tar xvzf foo.tar.gz`
+extract foo.tar.gz bar.zip # runs `tar xvzf foo.tar.gz`, then `unzip bar.zip`
 ```
 
-#### `compress`
+### `compress`
 
-Compress file(s) into an archive
+Compress files and directories into an archive. With two or more arguments, a first argument that has an archive extension names the output, and the extension picks the format. Otherwise the name is chosen for you. An existing file is never overwritten.
 
-File names are inferred where possible, and default to `archive.tar` when not
-
-```shell
-compress foo.tar.gz foo # runs `tar -cvzf foo.tar.gz foo`
-compress foo            # runs `tar -cvzf foo.tar.gz foo`
-compress foo bar        # runs `tar -cvf archive.tar foo bar`
+```fish
+compress foo.zip foo bar # creates foo.zip from foo and bar
+compress foo             # creates foo.tar.gz
+compress foo bar         # creates archive.tar
 ```
 
-### Supported Formats
+Formats such as `.gz` and `.xz` hold a single file, not a directory.
+
+The `compress` command takes the place of the [ncompress](https://github.com/vapier/ncompress) program of the same name. Run `command compress` to use that one.
+
+### Supported formats
+
+The table lists the formats that `extract` handles. `compress` creates the same formats, except `.iso` and `.lrz` (including `.tar.lrz`).
 
 | Supported | Extension                    | Description                          |
 | :-------: | :--------------------------- | :----------------------------------- |
@@ -80,10 +80,14 @@ compress foo bar        # runs `tar -cvf archive.tar foo bar`
 |    ❌     | `sublime-package`            | Sublime Text package                 |
 |    ❌     | `war`                        | Web Application archive (Java-based) |
 
-### Requirements
+## Requirements
 
-Requires various compression tools depending on the format used. Common tools include: `tar`, `gzip`, `bzip2`, `xz`, `zip`, `unzip`, `7z`.
+Requires the tool for each format you use, such as `tar`, `gzip`, `bzip2`, `xz`, `zip`, `unzip`, or `7z`.
 
-### License
+## Acknowledgement
+
+This was a fork of [shoriminimoe/fish-extract](https://github.com/shoriminimoe/fish-extract), with added support for compressing files.
+
+## License
 
 [MIT](./LICENSE)
